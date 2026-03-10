@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Price Prediction</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .form-wrapper {
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .form-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        .predict-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #43cea2, #185a9d);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-wrapper">
+        <div class="form-card">
+
+            <h1>Car Price Prediction</h1>
+
+            <form method="POST" action="/predict">
+
+                <!-- Company -->
+                <div class="input-group">
+                    <label for="company">Company</label>
+                    <select id="company" name="company">
+                        <option value="">Select Company</option>
+
+                        {% for company in companies %}
+                        <option value="{{ company }}">{{ company }}</option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <!-- Car Model -->
+                <div class="input-group">
+                    <label for="car_model">Car Model</label>
+                    <select id="car_model" name="car_model">
+
+                        <option value="">Select Model</option>
+
+                        {% for car_model in car_models %}
+                        <option value="{{ car_model }}">{{ car_model }}</option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <!-- Year -->
+                <div class="input-group">
+                    <label for="year">Year</label>
+                    <select id="year" name="year">
+                        <option value="">Year</option>
+                        {% for y in year %}
+                        <option value="{{ y }}">{{ y }}</option>
+                        {%endfor%}
+                    </select>
+                </div>
+
+                <!-- Kms Driven -->
+                <div class="input-group">
+                    <label for="kms_driven">Kms Driven</label>
+                    <input type="number" id="kms_driven" name="kms_driven" placeholder="e.g. 25000">
+                </div>
+
+                <!-- Fuel Type -->
+                <div class="input-group">
+                    <label for="fuel_type">Fuel Type</label>
+
+                    <select id="fuel_type" name="fuel_type">
+                        <option value="">Select Fuel Type</option>
+
+                        {% for fuel in fuel_type %}
+                        <option value="{{ fuel }}">{{ fuel }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit" class="predict-btn">Predict Price</button>
+                {% if prediction_text %}
+                <h2 style="text-align:center; margin-top:20px;">
+                    {{ prediction_text }}
+                </h2>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>
